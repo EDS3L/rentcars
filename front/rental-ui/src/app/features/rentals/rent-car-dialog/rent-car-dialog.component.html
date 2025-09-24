@@ -1,0 +1,73 @@
+<div class="rent-dialog">
+  <h2 mat-dialog-title class="dialog-title">
+    <mat-icon class="title-icon" aria-hidden="true">directions_car</mat-icon>
+    <div class="title-content">
+      <span class="main-title">Rent a vehicle</span>
+      <span class="subtitle">for {{ client.firstName }} {{ client.lastName }}</span>
+    </div>
+  </h2>
+
+  <mat-dialog-content class="dialog-body">
+    <form [formGroup]="form" class="rental-form">
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Select available vehicle</mat-label>
+
+        <!-- ładny trigger zamiast surowego ID -->
+        <mat-select formControlName="carId" [panelClass]="'rent-select-panel'" [compareWith]="byId">
+          <mat-select-trigger>
+            <ng-container *ngIf="selectedCar$ | async as sel; else placeholder">
+              <div class="trigger">
+                <span class="trigger-name">{{ sel.make }} {{ sel.model }}</span>
+                <span class="trigger-price">{{ sel.pricePerDay | number : '1.2-2' }} / day</span>
+              </div>
+            </ng-container>
+            <ng-template #placeholder>
+              <span class="trigger-placeholder">Choose a vehicle</span>
+            </ng-template>
+          </mat-select-trigger>
+
+          <mat-option *ngFor="let c of (cars$ | async)!" [value]="c.id">
+            <div class="option-row">
+              <div class="option-name">{{ c.make }} {{ c.model }}</div>
+              <div class="option-price">{{ c.pricePerDay | number : '1.2-2' }} / day</div>
+            </div>
+          </mat-option>
+        </mat-select>
+
+        <mat-hint align="end">Only AVAILABLE vehicles are listed</mat-hint>
+        <mat-error *ngIf="form.get('carId')?.hasError('required')">
+          Please select a vehicle
+        </mat-error>
+      </mat-form-field>
+
+      <mat-card class="info-card" appearance="outlined">
+        <mat-card-content>
+          <div class="info-content">
+            <mat-icon aria-hidden="true">info</mat-icon>
+            <div>
+              <div class="info-text">Vehicle will be marked as rented upon confirmation.</div>
+              <div class="info-subtext">Make sure the selection is correct.</div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-footer">
+    <button mat-button mat-dialog-close type="button">
+      <mat-icon>close</mat-icon>
+      Cancel
+    </button>
+    <button
+      mat-flat-button
+      color="primary"
+      (click)="rent()"
+      [disabled]="form.invalid"
+      type="button"
+    >
+      <mat-icon>check</mat-icon>
+      Confirm rental
+    </button>
+  </mat-dialog-actions>
+</div>

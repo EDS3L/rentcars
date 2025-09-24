@@ -1,0 +1,61 @@
+@use '@angular/material' as mat;
+@include mat.core();
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Inter, Roboto, Arial, sans-serif;
+  background: #fafafa;
+}
+.topbar {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: #111;
+  color: #fff;
+}
+.topbar a {
+  color: #eee;
+  text-decoration: none;
+}
+.topbar a.active {
+  text-decoration: underline;
+}
+.container {
+  padding: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+mat-card {
+  margin-bottom: 1rem;
+}
+
+.rent-select-panel.mat-mdc-select-panel {
+  background: #fff !important;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18) !important;
+  padding: 6px 0;
+  max-height: 320px;
+  margin-top: 8px;
+}
+
+.rent-select-panel .mdc-list-item {
+  padding: 12px 16px !important;
+}
+
+.rent-select-panel .mdc-list-item:hover {
+  background: #f3f4f6 !important;
+}
+
+.rent-select-panel .mdc-list-item + .mdc-list-item {
+  border-top: 1px solid #f1f5f9;
+}
+
+.rent-select-panel .mdc-list-item__primary-text,
+.rent-select-panel .mdc-deprecated-list-item__text {
+  width: 100%;
+}

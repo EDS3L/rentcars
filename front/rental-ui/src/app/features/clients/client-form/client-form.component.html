@@ -1,0 +1,22 @@
+<form [formGroup]="form" (ngSubmit)="add()" class="client-form">
+  <div class="form-fields">
+    <mat-form-field appearance="outline" class="elegant-input">
+      <mat-label>First name</mat-label>
+      <input matInput formControlName="firstName" />
+      <mat-icon matPrefix>person</mat-icon>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="elegant-input">
+      <mat-label>Last name</mat-label>
+      <input matInput formControlName="lastName" />
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="elegant-input">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email" />
+      <mat-icon matPrefix>email</mat-icon>
+    </mat-form-field>
+  </div>
+  <button mat-flat-button color="primary" type="submit" class="submit-btn">
+    <mat-icon>add</mat-icon>
+    Add Client
+  </button>
+</form>

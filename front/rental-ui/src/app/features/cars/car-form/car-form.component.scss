@@ -1,0 +1,64 @@
+.inline-form {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-end;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 250, 0.9) 100%);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.form-group {
+  display: flex;
+  gap: 1rem;
+}
+
+.elegant-field {
+  width: 14rem;
+
+  ::ng-deep .mat-form-field-wrapper {
+    padding-bottom: 0;
+  }
+
+  ::ng-deep .mat-form-field-outline {
+    border-radius: 12px;
+  }
+
+  ::ng-deep .mat-form-field-outline-thick {
+    color: #9c27b0;
+  }
+
+  ::ng-deep .mat-form-field-label {
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  ::ng-deep input {
+    font-size: 15px;
+  }
+}
+
+.currency-prefix {
+  color: #757575;
+  margin-right: 4px;
+}
+
+.add-btn {
+  height: 56px;
+  padding: 0 32px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+  }
+
+  .btn-text {
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+}
